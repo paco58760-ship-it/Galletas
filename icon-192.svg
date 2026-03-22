@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#2c1a0f"/>
+      <stop offset="100%" stop-color="#0e0b09"/>
+    </radialGradient>
+    <radialGradient id="ck" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#d4884a"/>
+      <stop offset="45%" stop-color="#b06228"/>
+      <stop offset="100%" stop-color="#7a3f10"/>
+    </radialGradient>
+    <radialGradient id="edge" cx="50%" cy="50%" r="50%">
+      <stop offset="68%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.5)"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="35%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="rgba(232,168,76,0.25)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <radialGradient id="chip" cx="30%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#3a1e0c"/>
+      <stop offset="100%" stop-color="#150803"/>
+    </radialGradient>
+    <filter id="ds"><feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#000" flood-opacity="0.6"/></filter>
+    <filter id="cs"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.7"/></filter>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="115" ry="115" fill="url(#bg)"/>
+  <!-- Decorative rings -->
+  <circle cx="256" cy="250" r="232" fill="none" stroke="rgba(196,123,58,0.06)" stroke-width="1"/>
+  <!-- Cookie -->
+  <circle cx="256" cy="248" r="180" fill="url(#ck)" filter="url(#ds)"/>
+  <!-- Surface cracks -->
+  <path d="M208,152 Q220,166 214,186" fill="none" stroke="rgba(255,210,140,0.13)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M295,158 Q283,174 290,196" fill="none" stroke="rgba(255,210,140,0.11)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M172,242 Q186,230 206,240" fill="none" stroke="rgba(255,210,140,0.11)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M308,298 Q296,314 310,326" fill="none" stroke="rgba(255,210,140,0.1)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M222,338 Q237,325 250,337" fill="none" stroke="rgba(255,210,140,0.1)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Edge darkening -->
+  <circle cx="256" cy="248" r="180" fill="url(#edge)"/>
+  <!-- Shine -->
+  <circle cx="256" cy="248" r="180" fill="url(#shine)"/>
+  <!-- Chocolate chips -->
+  <ellipse cx="196" cy="190" rx="23" ry="18" transform="rotate(-18,196,190)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="191" cy="186" rx="7" ry="5" transform="rotate(-18,191,186)" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="312" cy="180" rx="20" ry="15" transform="rotate(22,312,180)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="308" cy="176" rx="6" ry="4" transform="rotate(22,308,176)" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="174" cy="270" rx="22" ry="16" transform="rotate(-10,174,270)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="170" cy="266" rx="7" ry="5" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="265" cy="246" rx="25" ry="19" transform="rotate(12,265,246)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="260" cy="242" rx="8" ry="6" transform="rotate(12,260,242)" fill="rgba(255,255,255,0.08)"/>
+  <ellipse cx="334" cy="268" rx="21" ry="16" transform="rotate(25,334,268)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="330" cy="264" rx="7" ry="4.5" transform="rotate(25,330,264)" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="203" cy="338" rx="20" ry="15" transform="rotate(-22,203,338)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="199" cy="334" rx="6" ry="4" transform="rotate(-22,199,334)" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="290" cy="330" rx="22" ry="17" transform="rotate(15,290,330)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="286" cy="326" rx="7" ry="5" transform="rotate(15,286,326)" fill="rgba(255,255,255,0.07)"/>
+  <ellipse cx="252" cy="163" rx="17" ry="13" transform="rotate(5,252,163)" fill="url(#chip)" filter="url(#cs)"/>
+  <ellipse cx="248" cy="160" rx="5.5" ry="4" fill="rgba(255,255,255,0.07)"/>
+  <!-- Label -->
+  <text x="256" y="478" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#e8a84c" fill-opacity="0.92" text-anchor="middle" letter-spacing="1.5">galletas</text>
+</svg>

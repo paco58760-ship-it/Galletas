@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galletas de Chocolate</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#0e0b09"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Galletas"/>
+  <link rel="apple-touch-icon" href="icon-512.svg"/>
+  <link rel="icon" type="image/svg+xml" href="icon-512.svg"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0e0b09;
+      --deep:    #181009;
+      --rich:    #2c1a0f;
+      --caramel: #c47b3a;
+      --gold:    #e8a84c;
+      --sand:    #f2dfc0;
+      --white:   #ffffff;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ink);
+      color: var(--sand);
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: var(--safe-top);
+    }
+
+    /* grain */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* ══════════════════════════
+       HERO
+    ══════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100svh; min-height: 580px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1400&q=80') center 30% / cover no-repeat;
+      filter: brightness(.48) saturate(1.1);
+      transform: scale(1.05);
+      transition: transform 7s ease;
+    }
+    .hero-img.ready { transform: scale(1); }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to top, var(--ink) 0%, rgba(14,11,9,.55) 40%, transparent 68%),
+        linear-gradient(to right, rgba(14,11,9,.42) 0%, transparent 60%);
+    }
+
+    .hero-body {
+      position: relative; z-index: 2;
+      padding: 0 6vw 60px;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+      animation: up .7s ease both;
+    }
+    .hero-tag::before { content:''; width:28px; height:1px; background:var(--gold); opacity:.6; }
+    .hero-tag span {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px; letter-spacing:.38em; text-transform:uppercase;
+      color: var(--gold); opacity:.85;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 9vw, 96px);
+      font-weight: 400; line-height: .93; letter-spacing: -.02em;
+      color: var(--white);
+      animation: up .85s .08s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 16px; font-weight: 300;
+      color: var(--sand); opacity: .58; line-height: 1.65;
+      max-width: 380px;
+      animation: up .9s .18s ease both;
+    }
+
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 0;
+      margin-top: 40px;
+      border: 1px solid rgba(232,168,76,.2);
+      display: inline-flex;
+      animation: up 1s .3s ease both;
+    }
+    .pill { padding:15px 22px; border-right:1px solid rgba(232,168,76,.14); text-align:center; }
+    .pill:last-child { border-right:none; }
+    .pill-v { font-family:'Playfair Display',serif; font-size:24px; font-style:italic; color:var(--gold); display:block; line-height:1; }
+    .pill-k { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.28em; text-transform:uppercase; color:var(--sand); opacity:.38; display:block; margin-top:4px; }
+
+    .scroll-cue {
+      position: absolute; bottom:32px; right:6vw; z-index:2;
+      display: flex; flex-direction:column; align-items:center; gap:8px;
+      animation: up 1s .55s ease both;
+    }
+    .scroll-cue span { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.3em; text-transform:uppercase; color:var(--sand); opacity:.28; writing-mode:vertical-lr; }
+    .scroll-line { width:1px; height:48px; background:linear-gradient(to bottom,var(--gold),transparent); animation:lineAnim 2.2s ease-in-out infinite; }
+
+    /* ══════════════════════════
+       LAYOUT WRAPPER
+    ══════════════════════════ */
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 88px 6vw; }
+
+    /* section header */
+    .sh { display:flex; align-items:center; gap:14px; margin-bottom:48px; }
+    .sh-n { font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.28em; color:var(--caramel); opacity:.65; }
+    .sh-t { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,38px); font-style:italic; font-weight:400; color:var(--sand); }
+    .sh::after { content:''; flex:1; height:1px; background:linear-gradient(to right,rgba(196,123,58,.28),transparent); }
+
+    /* ══════════════════════════
+       INGREDIENTS
+    ══════════════════════════ */
+    .ing-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(196,123,58,.09); }
+
+    .ing-card {
+      background:var(--deep); padding:26px 28px;
+      display:flex; align-items:center; gap:20px;
+      opacity:0; transform:translateY(12px);
+      transition:background .25s, opacity .5s ease, transform .5s ease;
+    }
+    .ing-card.on { opacity:1; transform:translateY(0); }
+    .ing-card:hover { background:var(--rich); }
+
+    .ing-q { text-align:right; min-width:58px; flex-shrink:0; }
+    .ing-q-n { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:var(--gold); display:block; line-height:1; }
+    .ing-q-u { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--caramel); opacity:.5; }
+    .ing-sep { width:1px; height:28px; background:var(--caramel); opacity:.2; flex-shrink:0; }
+    .ing-name { font-size:16px; font-weight:400; color:var(--sand); line-height:1.2; }
+    .ing-note { font-size:12.5px; font-weight:300; font-style:italic; color:var(--caramel); opacity:.65; margin-top:2px; }
+
+    /* ══════════════════════════
+       PHOTO BREAK
+    ══════════════════════════ */
+    .photo { position:relative; height:420px; overflow:hidden; }
+    .photo img { width:100%; height:100%; object-fit:cover; object-position:center 60%; filter:brightness(.62) saturate(1.1); transform:scale(1.03); transition:transform 6s ease; }
+    .photo:hover img { transform:scale(1); }
+    .photo-ov { position:absolute; inset:0; background:linear-gradient(to right,rgba(14,11,9,.7) 0%,transparent 55%,rgba(14,11,9,.4) 100%); display:flex; align-items:center; padding:0 6vw; }
+    .photo-q blockquote { font-family:'Playfair Display',serif; font-size:clamp(20px,2.8vw,32px); font-style:italic; color:var(--white); line-height:1.4; max-width:380px; }
+    .photo-q cite { display:block; margin-top:16px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); opacity:.6; font-style:normal; }
+
+    /* ══════════════════════════
+       STEPS
+    ══════════════════════════ */
+    .step {
+      display:grid; grid-template-columns:68px 1fr; gap:0 38px;
+      padding:46px 0; border-bottom:1px solid rgba(196,123,58,.09);
+      opacity:0; transform:translateX(-14px);
+      transition:opacity .55s ease, transform .55s ease;
+    }
+    .step:first-child { padding-top:0; }
+    .step:last-child { border-bottom:none; }
+    .step.on { opacity:1; transform:translateX(0); }
+    .step-n { font-family:'Playfair Display',serif; font-size:44px; font-style:italic; color:var(--caramel); opacity:.17; line-height:1; text-align:right; padding-top:2px; user-select:none; }
+    .step-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:500; color:var(--white); margin-bottom:10px; line-height:1.15; }
+    .step-desc { font-size:16px; font-weight:300; line-height:1.82; color:var(--sand); opacity:.7; }
+    .step-desc strong { color:var(--gold); font-weight:500; }
+    .step-desc em { color:var(--caramel); font-style:italic; }
+    .step-tip {
+      display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+      font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.17em; text-transform:uppercase;
+      color:var(--caramel); background:rgba(196,123,58,.07); border:1px solid rgba(196,123,58,.17);
+      padding:8px 14px; border-radius:2px;
+    }
+    .step-tip::before { content:'◆'; font-size:5.5px; color:var(--gold); }
+
+    /* ══════════════════════════
+       TIMER
+    ══════════════════════════ */
+    .timer-wrap { background:var(--rich); border-top:1px solid rgba(196,123,58,.14); border-bottom:1px solid rgba(196,123,58,.14); }
+    .timer-inner { max-width:1020px; margin:0 auto; padding:72px 6vw; display:flex; align-items:center; justify-content:space-between; gap:44px; flex-wrap:wrap; }
+    .t-eye { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.35em; text-transform:uppercase; color:var(--caramel); opacity:.58; margin-bottom:12px; }
+    .t-head { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,46px); font-style:italic; color:var(--white); line-height:1.05; }
+    .t-head span { color:var(--gold); }
+    .t-right { display:flex; flex-direction:column; align-items:center; gap:16px; min-width:200px; }
+    .t-clock { font-family:'Playfair Display',serif; font-size:68px; font-style:italic; color:var(--white); letter-spacing:-.02em; line-height:1; }
+    .t-track { width:100%; height:2px; background:rgba(232,168,76,.1); border-radius:1px; overflow:hidden; }
+    .t-fill { height:100%; background:linear-gradient(to right,var(--caramel),var(--gold)); border-radius:1px; width:0%; transition:width .5s linear; }
+    .t-btns { display:flex; gap:10px; }
+    .tbtn { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; padding:12px 22px; border:1px solid rgba(196,123,58,.32); background:transparent; color:var(--sand); cursor:pointer; border-radius:2px; transition:all .2s; -webkit-tap-highlight-color:transparent; }
+    .tbtn:hover,.tbtn:active { border-color:var(--gold); color:var(--gold); }
+    .tbtn.primary { background:var(--caramel); border-color:var(--caramel); color:var(--ink); font-weight:500; }
+    .tbtn.primary:hover,.tbtn.primary:active { background:var(--gold); border-color:var(--gold); }
+
+    /* ══════════════════════════
+       NOTES
+    ══════════════════════════ */
+    .notes { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .note {
+      background:var(--deep); border:1px solid rgba(196,123,58,.1); padding:32px 28px;
+      position:relative; overflow:hidden;
+      opacity:0; transform:translateY(10px);
+      transition:opacity .5s ease, transform .5s ease, border-color .25s;
+    }
+    .note.on { opacity:1; transform:translateY(0); }
+    .note:hover { border-color:rgba(196,123,58,.28); }
+    .note::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:var(--gold); transition:height .55s ease; }
+    .note.on::before { height:100%; }
+    .note-ico { font-size:24px; display:block; margin-bottom:14px; }
+    .note-h { font-family:'Playfair Display',serif; font-size:19px; font-weight:500; color:var(--white); margin-bottom:8px; line-height:1.2; }
+    .note-b { font-size:15px; font-weight:300; line-height:1.75; color:var(--sand); opacity:.62; }
+
+    /* ══════════════════════════
+       INSTALL BANNER
+    ══════════════════════════ */
+    .install-bar {
+      position: fixed; bottom:0; left:0; right:0; z-index:1000;
+      background: var(--rich);
+      border-top: 1px solid rgba(232,168,76,.22);
+      padding: 16px 6vw calc(16px + var(--safe-bot));
+      display: flex; align-items: center; justify-content: space-between; gap:16px;
+      transform: translateY(100%);
+      transition: transform .4s cubic-bezier(.22,1,.36,1);
+    }
+    .install-bar.show { transform: translateY(0); }
+    .install-bar-left { display:flex; align-items:center; gap:14px; }
+    .install-bar-icon { width:44px; height:44px; border-radius:10px; overflow:hidden; flex-shrink:0; }
+    .install-bar-icon img { width:100%; height:100%; }
+    .install-bar-text {}
+    .install-bar-title { font-family:'Playfair Display',serif; font-size:16px; font-style:italic; color:var(--white); line-height:1.1; }
+    .install-bar-sub { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--caramel); opacity:.6; margin-top:3px; }
+    .install-bar-btns { display:flex; gap:10px; flex-shrink:0; }
+    .iBtn { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; padding:10px 18px; border-radius:2px; cursor:pointer; border:none; transition:all .2s; -webkit-tap-highlight-color:transparent; }
+    .iBtn.dismiss { background:transparent; border:1px solid rgba(196,123,58,.25); color:var(--sand); opacity:.6; }
+    .iBtn.install { background:var(--caramel); color:var(--ink); font-weight:500; }
+    .iBtn.install:hover { background:var(--gold); }
+
+    /* ══════════════════════════
+       FOOTER
+    ══════════════════════════ */
+    .footer { border-top:1px solid rgba(196,123,58,.1); padding:48px 6vw calc(48px + var(--safe-bot)); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .footer-brand { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:var(--caramel); }
+    .footer-copy { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--sand); opacity:.2; }
+
+    /* ══════════════════════════
+       KEYFRAMES
+    ══════════════════════════ */
+    @keyframes up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes lineAnim {
+      0%{transform:scaleY(0);transform-origin:top;opacity:0}
+      40%{opacity:1}
+      80%{transform:scaleY(1);transform-origin:top}
+      100%{transform:scaleY(0);transform-origin:bottom;opacity:0}
+    }
+
+    /* ══════════════════════════
+       RESPONSIVE
+    ══════════════════════════ */
+    @media(max-width:640px){
+      .ing-grid{grid-template-columns:1fr}
+      .notes{grid-template-columns:1fr}
+      .step{grid-template-columns:48px 1fr;gap:0 20px}
+      .timer-inner{flex-direction:column;align-items:flex-start}
+      .t-right{align-items:flex-start;width:100%}
+      .t-track{width:220px}
+      .hero-pills .pill{padding:12px 16px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-img" id="heroBg"></div>
+  <div class="hero-body">
+    <div class="hero-tag"><span>Estilo Cookies · Artesanal</span></div>
+    <h1 class="hero-title">Galletas de<br/><em>Chocolate</em><br/>y Mantequilla</h1>
+    <p class="hero-sub">Sin levadura, sin complicaciones. Solo lo esencial para una cookie perfecta.</p>
+    <div class="hero-pills">
+      <div class="pill"><span class="pill-v">~20</span><span class="pill-k">galletas</span></div>
+      <div class="pill"><span class="pill-v">10'</span><span class="pill-k">prep.</span></div>
+      <div class="pill"><span class="pill-v">12'</span><span class="pill-k">horno</span></div>
+      <div class="pill"><span class="pill-v">180°</span><span class="pill-k">celsius</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><div class="scroll-line"></div></div>
+</section>
+
+
+<!-- ═══ INGREDIENTS ═══ -->
+<div class="wrap">
+  <div class="sh"><span class="sh-n">01</span><h2 class="sh-t">Ingredientes</h2></div>
+  <div class="ing-grid">
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">250g</span><span class="ing-q-u">2 tazas</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Harina de trigo</div></div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">150g</span><span class="ing-q-u">¾ taza</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Azúcar</div></div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">115g</span><span class="ing-q-u">½ taza</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Mantequilla con sal</div><div class="ing-note">a punto pomada</div></div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">1</span><span class="ing-q-u">unidad</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Huevo</div></div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">100g</span><span class="ing-q-u">1 tableta</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Chocolate con leche</div><div class="ing-note">picado en trozos</div></div>
+    </div>
+    <div class="ing-card">
+      <div class="ing-q"><span class="ing-q-n">1–2</span><span class="ing-q-u">cucharadas</span></div>
+      <div class="ing-sep"></div>
+      <div><div class="ing-name">Leche</div><div class="ing-note">solo si la masa queda seca</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div class="photo">
+  <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1400&q=80" alt="Galletas de chocolate recién horneadas" loading="lazy"/>
+  <div class="photo-ov">
+    <div class="photo-q">
+      <blockquote>Con mantequilla con sal no necesitas añadir la pizca de sal de casi todos los postres.</blockquote>
+      <cite>— Truco artesanal</cite>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ STEPS ═══ -->
+<div class="wrap" style="padding-top:88px">
+  <div class="sh"><span class="sh-n">02</span><h2 class="sh-t">Preparación</h2></div>
+  <div>
+
+    <div class="step">
+      <div class="step-n">01</div>
+      <div>
+        <h3 class="step-title">Cremar</h3>
+        <p class="step-desc">En un bol, bate la mantequilla con el azúcar hasta que tengas una crema <strong>pálida y suave</strong>. Al usar mantequilla con sal, no necesitas añadir la pizca de sal que llevan casi todos los postres.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">02</div>
+      <div>
+        <h3 class="step-title">Líquidos</h3>
+        <p class="step-desc">Añade el huevo y mezcla bien hasta que se integre <strong>por completo</strong>. La mezcla debe quedar homogénea y brillante antes de añadir la harina.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">03</div>
+      <div>
+        <h3 class="step-title">Secos</h3>
+        <p class="step-desc">Incorpora la harina <em>poco a poco</em>. Mezcla con una espátula o cuchara hasta que no veas rastros blancos. No trabajes la masa en exceso.</p>
+        <span class="step-tip">Si queda muy dura, añade 1–2 cucharadas de leche</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">04</div>
+      <div>
+        <h3 class="step-title">Chocolate</h3>
+        <p class="step-desc">Agrega los trozos de chocolate con leche y mezcla para que se repartan <strong>uniformemente</strong> por toda la masa. Los trozos irregulares dan una textura más rústica y apetecible.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">05</div>
+      <div>
+        <h3 class="step-title">Reposo <em style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;opacity:.7">— el truco pro</em></h3>
+        <p class="step-desc">Si tienes tiempo, mete la masa <strong>15 minutos a la nevera</strong>. Esto hará que la mantequilla se enfríe y las galletas no se expandan demasiado en el horno. El resultado: más gruesas y tiernas.</p>
+        <span class="step-tip">Este paso marca la diferencia en la textura final</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">06</div>
+      <div>
+        <h3 class="step-title">Horneado</h3>
+        <p class="step-desc">Haz bolitas, ponlas en la bandeja y hornea a <strong>180 °C durante 10–12 minutos</strong>, o hasta que los bordes estén <em>ligeramente dorados</em>. El centro parecerá blando: es correcto. Se termina de cuajar al enfriar.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══ TIMER ═══ -->
+<div class="timer-wrap">
+  <div class="timer-inner">
+    <div>
+      <div class="t-eye">Herramienta</div>
+      <div class="t-head">Temporizador<br/><span>de horneado</span></div>
+    </div>
+    <div class="t-right">
+      <div class="t-clock" id="tClock">12:00</div>
+      <div class="t-track"><div class="t-fill" id="tFill"></div></div>
+      <div class="t-btns">
+        <button class="tbtn" id="tReset">↺ Reset</button>
+        <button class="tbtn primary" id="tStart">▶ Iniciar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ NOTES ═══ -->
+<div class="wrap">
+  <div class="sh"><span class="sh-n">03</span><h2 class="sh-t">Notas del chef</h2></div>
+  <div class="notes">
+    <div class="note">
+      <span class="note-ico">🧈</span>
+      <div class="note-h">Punto pomada</div>
+      <p class="note-b">La mantequilla debe estar blanda pero no derretida. Al presionar con el dedo debe hundirse fácilmente. Sácala del frigo 45 minutos antes.</p>
+    </div>
+    <div class="note">
+      <span class="note-ico">🍫</span>
+      <div class="note-h">Elige bien el chocolate</div>
+      <p class="note-b">Usa una tableta de chocolate con leche y pícala a mano en trozos irregulares. Los trozos grandes crean charcos de chocolate fundido en cada galleta.</p>
+    </div>
+    <div class="note">
+      <span class="note-ico">❄️</span>
+      <div class="note-h">El truco de la nevera</div>
+      <p class="note-b">15 minutos de reposo en frío son suficientes para que las galletas mantengan su forma y queden más gruesas. Si tienes más tiempo, incluso mejor.</p>
+    </div>
+    <div class="note">
+      <span class="note-ico">👀</span>
+      <div class="note-h">No las hornees de más</div>
+      <p class="note-b">Sácalas cuando los bordes estén dorados aunque el centro parezca crudo. La inercia del calor las termina. Espera 10 min antes de tocarlas.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ INSTALL BANNER ═══ -->
+<div class="install-bar" id="installBar">
+  <div class="install-bar-left">
+    <div class="install-bar-icon"><img src="icon-512.svg" alt="icon"/></div>
+    <div class="install-bar-text">
+      <div class="install-bar-title">Galletas de Chocolate</div>
+      <div class="install-bar-sub">Guardar en pantalla de inicio</div>
+    </div>
+  </div>
+  <div class="install-bar-btns">
+    <button class="iBtn dismiss" id="installDismiss">Ahora no</button>
+    <button class="iBtn install" id="installAccept">Instalar</button>
+  </div>
+</div>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-brand">Galletas de Chocolate y Mantequilla</div>
+  <div class="footer-copy">Receta artesanal · Sin levadura · Fotos Unsplash</div>
+</footer>
+
+
+<script>
+  // ── Hero image zoom
+  const bg = document.getElementById('heroBg');
+  const hi = new Image();
+  hi.onload = () => bg.classList.add('ready');
+  hi.src = 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1400&q=80';
+  bg.style.backgroundImage = `url('${hi.src}')`;
+
+  // ── Scroll animations
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const siblings = [...e.target.parentElement.children];
+      const idx = siblings.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('on'), idx * 72);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.ing-card,.step,.note').forEach(el => io.observe(el));
+
+  // ── Timer (12 min default, range 10-12)
+  const TOTAL = 12 * 60;
+  let rem = TOTAL, tick = null, running = false;
+  const clk = document.getElementById('tClock');
+  const fill = document.getElementById('tFill');
+  const startBtn = document.getElementById('tStart');
+  const resetBtn = document.getElementById('tReset');
+  const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  const draw = () => { clk.textContent = fmt(rem); fill.style.width = `${((TOTAL-rem)/TOTAL)*100}%`; };
+
+  startBtn.addEventListener('click', () => {
+    if (running) {
+      clearInterval(tick); running = false; startBtn.textContent = '▶ Reanudar';
+    } else {
+      if (rem === 0) return;
+      running = true; startBtn.textContent = '⏸ Pausar';
+      tick = setInterval(() => {
+        rem--; draw();
+        if (rem <= 0) { clearInterval(tick); running = false; startBtn.textContent = '✓ Listo'; }
+      }, 1000);
+    }
+  });
+  resetBtn.addEventListener('click', () => {
+    clearInterval(tick); running = false; rem = TOTAL;
+    startBtn.textContent = '▶ Iniciar'; draw();
+  });
+  draw();
+
+  // ── PWA Install prompt
+  let deferredPrompt = null;
+  const bar = document.getElementById('installBar');
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+  if (!isStandalone) {
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setTimeout(() => bar.classList.add('show'), 2500);
+    });
+
+    // iOS: show after scroll (no native prompt)
+    if (isIOS) {
+      let shown = false;
+      window.addEventListener('scroll', () => {
+        if (!shown && window.scrollY > 300) {
+          shown = true;
+          bar.classList.add('show');
+        }
+      }, { passive: true });
+    }
+  }
+
+  document.getElementById('installAccept').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+    bar.classList.remove('show');
+  });
+
+  document.getElementById('installDismiss').addEventListener('click', () => {
+    bar.classList.remove('show');
+  });
+
+  // ── Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

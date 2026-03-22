@@ -1,0 +1,27 @@
+{
+  "name": "Galletas de Chocolate",
+  "short_name": "Galletas",
+  "description": "Receta artesanal de galletas de chocolate con mantequilla estilo cookies",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e0b09",
+  "theme_color": "#0e0b09",
+  "orientation": "portrait-primary",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "lang": "es"
+}
